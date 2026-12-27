@@ -323,7 +323,7 @@ export default function HomePage() {
         ))}
       </div>
 
-      {/* Clean Glass Navigation with Custom Isometric "IL" Logo */}
+      {/* Clean Glass Navigation with Custom Isometric "IL" Logo & Sub-Page Routes */}
       <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <Link href="/" className="group flex items-center gap-3">
@@ -365,15 +365,21 @@ export default function HomePage() {
             <Link href="/solutions" className="transition hover:text-indigo-600">
               Solutions
             </Link>
-            <a href="#work" className="transition hover:text-indigo-600">
+            <Link
+              href="/case-studies"
+              className="transition hover:text-indigo-600"
+            >
               Case Studies
-            </a>
-            <a href="#credentials" className="transition hover:text-indigo-600">
+            </Link>
+            <Link
+              href="/leadership"
+              className="transition hover:text-indigo-600"
+            >
               Leadership
-            </a>
-            <a href="#contact" className="transition hover:text-indigo-600">
+            </Link>
+            <Link href="/book" className="transition hover:text-indigo-600">
               Book Prototype
-            </a>
+            </Link>
           </nav>
 
           <a
@@ -437,7 +443,8 @@ export default function HomePage() {
           <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-xs font-semibold tracking-wide text-slate-700 shadow-xs">
             <span className="h-2 w-2 rounded-full bg-emerald-500" />
             <span>
-              Led by Dr. David Ibikunle • MB.Ch.B (<em>Ife</em>) • MIT Data Science
+              Led by Dr. David Ibikunle • MB.Ch.B (<em>Ife</em>) • MIT Data
+              Science
             </span>
           </span>
 
@@ -451,30 +458,38 @@ export default function HomePage() {
 
           <div className="mx-auto mt-7 grid max-w-lg grid-cols-3 divide-x divide-slate-200 rounded-2xl border border-slate-200/90 bg-white/85 py-3.5 shadow-xs backdrop-blur-md">
             <div>
-              <p className="text-lg font-extrabold text-slate-900 sm:text-xl">$90K+</p>
-              <p className="text-[11px] font-medium text-slate-500">Client Delivery</p>
+              <p className="text-lg font-extrabold text-slate-900 sm:text-xl">
+                $90K+
+              </p>
+              <p className="text-[11px] font-medium text-slate-500">
+                Client Delivery
+              </p>
             </div>
             <div>
-              <p className="text-lg font-extrabold text-indigo-600 sm:text-xl">100%</p>
-              <p className="text-[11px] font-medium text-slate-500">Job Success</p>
+              <p className="text-lg font-extrabold text-indigo-600 sm:text-xl">
+                100%
+              </p>
+              <p className="text-[11px] font-medium text-slate-500">
+                Job Success
+              </p>
             </div>
             <div>
-              <p className="text-lg font-extrabold text-slate-900 sm:text-xl">136+</p>
-              <p className="text-[11px] font-medium text-slate-500">Systems Shipped</p>
+              <p className="text-lg font-extrabold text-slate-900 sm:text-xl">
+                136+
+              </p>
+              <p className="text-[11px] font-medium text-slate-500">
+                Systems Shipped
+              </p>
             </div>
           </div>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <a
-              href={getWhatsAppUrl(
-                "Hi Ivory Lane Inc.! I'd like to request a free AI workflow audit / mini-prototype for my project."
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/book"
               className="rounded-xl bg-indigo-600 px-7 py-4 text-base font-semibold text-white shadow-md shadow-indigo-600/20 transition hover:-translate-y-0.5 hover:bg-indigo-700"
             >
               Claim Free Mini-Prototype →
-            </a>
+            </Link>
             <Link
               href="/solutions"
               className="rounded-xl border border-slate-300 bg-slate-100/80 px-7 py-4 text-base font-semibold text-slate-800 transition hover:-translate-y-0.5 hover:bg-white"
@@ -483,8 +498,37 @@ export default function HomePage() {
             </Link>
           </div>
 
+          {/* Mobile Quick-Access Sub-Page Pills */}
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 md:hidden">
+            <Link
+              href="/solutions"
+              className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700"
+            >
+              Solutions
+            </Link>
+            <Link
+              href="/case-studies"
+              className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700"
+            >
+              Case Studies
+            </Link>
+            <Link
+              href="/leadership"
+              className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700"
+            >
+              Leadership
+            </Link>
+            <Link
+              href="/book"
+              className="rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 text-xs font-semibold text-indigo-700"
+            >
+              Book Prototype
+            </Link>
+          </div>
+
           <p className="mt-6 hidden text-xs font-medium text-slate-400 xl:block">
-            Move your cursor toward any corner (↖ ↗ ↙ ↘) to preview key engineering guarantees
+            Move your cursor toward any corner (↖ ↗ ↙ ↘) to preview key
+            engineering guarantees
           </p>
         </div>
 
@@ -524,7 +568,9 @@ export default function HomePage() {
                 What Ivory Lane Inc. Builds
               </h2>
               <p className="mt-3 text-base text-slate-600">
-                Production-ready architectures designed for reliability—never fragile demos. Available at {PROFILE.hourlyRate} or fixed project milestones.
+                Production-ready architectures designed for reliability—never
+                fragile demos. Available at {PROFILE.hourlyRate} or fixed
+                project milestones.
               </p>
             </div>
             <Link
@@ -585,13 +631,21 @@ export default function HomePage() {
 
       {/* Shipped Case Studies & Tech Stack */}
       <section id="work" className="relative z-20 mx-auto max-w-6xl px-6 py-20">
-        <div className="max-w-2xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
-            Selected Production Work
-          </span>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-            Systems Built & Deployed
-          </h2>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <span className="text-xs font-bold uppercase tracking-wider text-indigo-600">
+              Selected Production Work
+            </span>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              Systems Built & Deployed
+            </h2>
+          </div>
+          <Link
+            href="/case-studies"
+            className="text-sm font-bold text-indigo-600 hover:text-indigo-700"
+          >
+            Explore All Case Studies →
+          </Link>
         </div>
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">
@@ -644,7 +698,10 @@ export default function HomePage() {
               Rare Dual Expertise: Medicine + Production AI
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              Led by {PROFILE.founderName}, {PROFILE.brandName} combines clinical precision as a practicing Medical Officer with enterprise AI/ML engineering—delivering verifiable results across healthcare, finance, and automation.
+              Led by {PROFILE.founderName}, {PROFILE.brandName} combines clinical
+              precision as a practicing Medical Officer with enterprise AI/ML
+              engineering—delivering verifiable results across healthcare,
+              finance, and automation.
             </p>
             <ul className="mt-6 space-y-3 text-sm font-medium text-slate-700">
               <li className="flex items-start gap-3">
@@ -652,7 +709,10 @@ export default function HomePage() {
                   ✓
                 </span>
                 <span>
-                  <strong>MB.Ch.B (<em>Ife</em>)</strong> — Obafemi Awolowo University (CGPA 3.62/4.0) & Medical Officer
+                  <strong>
+                    MB.Ch.B (<em>Ife</em>)
+                  </strong>{" "}
+                  — Obafemi Awolowo University (CGPA 3.62/4.0) & Medical Officer
                 </span>
               </li>
               <li className="flex items-start gap-3">
@@ -660,7 +720,8 @@ export default function HomePage() {
                   ✓
                 </span>
                 <span>
-                  <strong>MIT Professional Education</strong> — Applied Data Science & AI Decision-Making
+                  <strong>MIT Professional Education</strong> — Applied Data
+                  Science & AI Decision-Making
                 </span>
               </li>
               <li className="flex items-start gap-3">
@@ -668,10 +729,21 @@ export default function HomePage() {
                   ✓
                 </span>
                 <span>
-                  <strong>Published Medical Author & Peer Reviewer</strong> — Cureus Journal of Medical Science (2024–2025) & Johns Hopkins Meta-Analysis certified
+                  <strong>Published Medical Author & Peer Reviewer</strong> —
+                  Cureus Journal of Medical Science (2024–2025) & Johns Hopkins
+                  Meta-Analysis certified
                 </span>
               </li>
             </ul>
+
+            <div className="mt-7">
+              <Link
+                href="/leadership"
+                className="inline-block rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-900 shadow-xs transition hover:border-indigo-400 hover:text-indigo-600"
+              >
+                View Full Leadership & Publications Profile →
+              </Link>
+            </div>
           </div>
 
           <div className="space-y-4">
@@ -709,13 +781,23 @@ export default function HomePage() {
               Test our work with a free mini-prototype.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-300">
-              Share your workflow, trading idea, or data challenge. This form opens a structured WhatsApp brief directly to {PROFILE.brandName} so we can scope your architecture right away.
+              Share your workflow, trading idea, or data challenge. This form
+              opens a structured WhatsApp brief directly to {PROFILE.brandName}{" "}
+              so we can scope your architecture right away.
             </p>
             <div className="mt-8 space-y-2.5 text-sm text-slate-300">
               <p>📍 {PROFILE.location}</p>
               <p>💼 {PROFILE.availability}</p>
               <p>✉️ {PROFILE.email}</p>
               <p>📱 +234 810 532 3135</p>
+            </div>
+            <div className="mt-7">
+              <Link
+                href="/book"
+                className="inline-block rounded-xl border border-slate-600 bg-slate-700/70 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700"
+              >
+                Open Interactive Persona Scoping Page →
+              </Link>
             </div>
           </div>
 
