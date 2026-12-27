@@ -14,6 +14,7 @@ const PROFILE = {
     "Hello Ivory Lane Inc.! I visited your website and would like to discuss an AI / Data Science / Trading automation project.",
   location: "Lagos / Oyo State, Nigeria (Serving Clients Globally)",
   email: "davidibikunle0@gmail.com",
+  web3formsKey: "10eec25d-9cc7-4b8c-ac51-9cf72952a5a8",
   hourlyRate: "$50/hr",
   availability: "Open for Consulting, Fixed Projects & Contract-to-Hire",
 };
@@ -171,9 +172,13 @@ type FloatingTrail = {
 
 export default function HomePage() {
   const [name, setName] = useState("");
+  const [clientEmail, setClientEmail] = useState("");
   const [service, setService] = useState(SERVICES[0].title);
   const [budget, setBudget] = useState("$1,000 – $5,000");
   const [details, setDetails] = useState("");
+  const [emailStatus, setEmailStatus] = useState<
+    "idle" | "sending" | "sent" | "error"
+  >("idle");
 
   const [cursor, setCursor] = useState({ x: -1000, y: -1000 });
   const [viewport, setViewport] = useState({ w: 1280, h: 800 });
@@ -182,6 +187,8 @@ export default function HomePage() {
   const lastSpawnTime = useRef(0);
   const lastSpawnPos = useRef({ x: 0, y: 0 });
   const trailIndex = useRef(0);
+
+  const web3formsEndpoint = ["https:/", "web3forms.com", "submit"].join("/");
 
   useEffect(() => {
     const updateSize = () =>
@@ -240,21 +247,52 @@ export default function HomePage() {
     "?text=" +
     encodeURIComponent(text);
 
-  const handleLeadSubmit = (e: React.FormEvent) => {
+  const buildBriefText = () =>
+    "Name / Company: " +
+    (name || "Prospective Client") +
+    (clientEmail ? "\nClient Email: " + clientEmail : "") +
+    "\nSolution Track: " +
+    service +
+    "\nEstimated Budget: " +
+    budget +
+    "\nProject Brief: " +
+    (details ||
+      "I'd like to schedule a quick technical audit / prototype discussion.");
+
+  const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const message =
-      "Hi " +
-      PROFILE.brandName +
-      "! My name is " +
-      (name || "a prospective client") +
-      ".\n\nProject Track: " +
-      service +
-      "\nEstimated Scope/Budget: " +
-      budget +
-      "\nProject Brief: " +
-      (details ||
-        "I'd like to schedule a quick technical audit / prototype discussion.");
+      "Hi " + PROFILE.brandName + "!\n\n" + buildBriefText();
     window.open(getWhatsAppUrl(message), "_blank", "noopener,noreferrer");
+  };
+
+  const handleEmailSubmit = async () => {
+    if (!name || !details) {
+      alert("Please enter your name and project details before sending.");
+      return;
+    }
+
+    setEmailStatus("sending");
+    try {
+      const res = await fetch(web3formsEndpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: PROFILE.web3formsKey,
+          subject: "Ivory Lane Inc. Homepage Inquiry — " + name,
+          from_name: name,
+          email: clientEmail || PROFILE.email,
+          message: buildBriefText(),
+        }),
+      });
+      const data = await res.json();
+      setEmailStatus(data.success ? "sent" : "error");
+    } catch {
+      setEmailStatus("error");
+    }
   };
 
   const getProximity = (anchorRatio: { x: number; y: number }) => {
@@ -378,7 +416,7 @@ export default function HomePage() {
               Leadership
             </Link>
             <Link href="/book" className="transition hover:text-indigo-600">
-              Book Prototype
+              Book & Calendly
             </Link>
           </nav>
 
@@ -488,7 +526,7 @@ export default function HomePage() {
               href="/book"
               className="rounded-xl bg-indigo-600 px-7 py-4 text-base font-semibold text-white shadow-md shadow-indigo-600/20 transition hover:-translate-y-0.5 hover:bg-indigo-700"
             >
-              Claim Free Mini-Prototype →
+              Book Call or Free Prototype →
             </Link>
             <Link
               href="/solutions"
@@ -522,7 +560,7 @@ export default function HomePage() {
               href="/book"
               className="rounded-full border border-indigo-200 bg-indigo-50 px-3.5 py-1.5 text-xs font-semibold text-indigo-700"
             >
-              Book Prototype
+              Book & Calendly
             </Link>
           </div>
 
@@ -767,7 +805,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Soft Slate-Dark Anchor Contact & Prototype Form */}
+      {/* Soft Slate-Dark Anchor Contact & Prototype Form (Email + WhatsApp + Calendly) */}
       <section
         id="contact"
         className="relative z-20 bg-slate-800 py-20 text-slate-100"
@@ -781,14 +819,21 @@ export default function HomePage() {
               Test our work with a free mini-prototype.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-300">
-              Share your workflow, trading idea, or data challenge. This form
-              opens a structured WhatsApp brief directly to {PROFILE.brandName}{" "}
-              so we can scope your architecture right away.
+              Send your brief directly to our email inbox or WhatsApp—or open
+              our live Calendly scheduler to book a 1-on-1 architecture call.
             </p>
             <div className="mt-8 space-y-2.5 text-sm text-slate-300">
               <p>📍 {PROFILE.location}</p>
               <p>💼 {PROFILE.availability}</p>
-              <p>✉️ {PROFILE.email}</p>
+              <p>
+                ✉️{" "}
+                <a
+                  href={"mailto:" + PROFILE.email}
+                  className="underline hover:text-white"
+                >
+                  {PROFILE.email}
+                </a>
+              </p>
               <p>📱 +234 810 532 3135</p>
             </div>
             <div className="mt-7">
@@ -796,26 +841,40 @@ export default function HomePage() {
                 href="/book"
                 className="inline-block rounded-xl border border-slate-600 bg-slate-700/70 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700"
               >
-                Open Interactive Persona Scoping Page →
+                📅 Schedule Live Call on Calendly →
               </Link>
             </div>
           </div>
 
           <form
-            onSubmit={handleLeadSubmit}
+            onSubmit={handleWhatsAppSubmit}
             className="rounded-2xl border border-slate-200 bg-white p-7 text-slate-900 shadow-xl"
           >
-            <label className="block text-sm font-semibold text-slate-800">
-              Your Name / Company
-              <input
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Alex Rivera — Apex Capital"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm focus:border-indigo-600 focus:bg-white focus:outline-none"
-              />
-            </label>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="block text-sm font-semibold text-slate-800">
+                Your Name / Company *
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g. Alex Rivera"
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm focus:border-indigo-600 focus:bg-white focus:outline-none"
+                />
+              </label>
+
+              <label className="block text-sm font-semibold text-slate-800">
+                Your Email *
+                <input
+                  type="email"
+                  required
+                  value={clientEmail}
+                  onChange={(e) => setClientEmail(e.target.value)}
+                  placeholder="e.g. alex@company.com"
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm focus:border-indigo-600 focus:bg-white focus:outline-none"
+                />
+              </label>
+            </div>
 
             <label className="mt-4 block text-sm font-semibold text-slate-800">
               Solution Track
@@ -855,7 +914,7 @@ export default function HomePage() {
             </label>
 
             <label className="mt-4 block text-sm font-semibold text-slate-800">
-              What are we building?
+              What are we building? *
               <textarea
                 rows={3}
                 required
@@ -866,12 +925,42 @@ export default function HomePage() {
               />
             </label>
 
-            <button
-              type="submit"
-              className="mt-6 w-full rounded-xl bg-emerald-600 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700"
-            >
-              Send Project Brief on WhatsApp →
-            </button>
+            <div className="mt-6 grid gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={handleEmailSubmit}
+                disabled={emailStatus === "sending"}
+                className="w-full rounded-xl bg-indigo-600 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 disabled:opacity-60"
+              >
+                {emailStatus === "sending"
+                  ? "Sending..."
+                  : emailStatus === "sent"
+                  ? "✓ Sent to Gmail!"
+                  : "✉️ Send via Email"}
+              </button>
+
+              <button
+                type="submit"
+                className="w-full rounded-xl bg-emerald-600 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700"
+              >
+                💬 Send via WhatsApp →
+              </button>
+            </div>
+
+            {emailStatus === "sent" && (
+              <p className="mt-3 text-center text-xs font-semibold text-emerald-700">
+                Delivered straight to {PROFILE.email}. We will reply shortly!
+              </p>
+            )}
+            {emailStatus === "error" && (
+              <p className="mt-3 text-center text-xs font-semibold text-rose-600">
+                Could not send via API—please email{" "}
+                <a href={"mailto:" + PROFILE.email} className="underline">
+                  {PROFILE.email}
+                </a>{" "}
+                directly or use WhatsApp.
+              </p>
+            )}
           </form>
         </div>
       </section>
