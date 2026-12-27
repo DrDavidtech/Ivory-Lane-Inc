@@ -796,8 +796,8 @@ export default function HomePage() {
 
       {/* Footer */}
       <footer className="relative z-20 border-t border-slate-200 bg-white py-8 text-center text-sm text-slate-500">
-        © {new Date().getFullYear()} {PROFILE.brandName} • Principal Engineer:{" "}
-        {PROFILE.founderName}. All rights reserved.
+        © 2026 {PROFILE.brandName} • Principal Engineer: {PROFILE.founderName}.
+        All rights reserved.
       </footer>
     </div>
   );
