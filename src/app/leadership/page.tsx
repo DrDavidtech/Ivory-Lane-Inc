@@ -12,9 +12,9 @@ const CREDENTIALS = [
     detail: "Certified in Machine Learning, Deep Learning, Recommendation Systems & Data Engineering (ID: 773374)",
   },
   {
-    title: "Master of Business Administration (MBA) — Data Science & AI",
-    institution: "Laurel University",
-    detail: "Executive strategy bridging technical AI systems with commercial ROI",
+    title: "Introduction to Epidemiology for Global Health",
+    institution: "University of Washington",
+    detail: "Population health surveillance, disease distribution analysis, and epidemiological study design",
   },
   {
     title: "Systematic Review & Meta-Analysis Specialization",
