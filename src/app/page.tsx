@@ -27,7 +27,7 @@ const DIRECTIONAL_HOOKS = [
     title: "Free AI Workflow Audit or Mini-Prototype",
     description:
       "See how we architect and ship working code for your exact use case before making any commitment.",
-    positionClass: "top-24 right-6 lg:right-12",
+    positionClass: "top-8 right-6 lg:right-8",
     anchorRatio: { x: 0.82, y: 0.22 },
   },
   {
@@ -37,7 +37,7 @@ const DIRECTIONAL_HOOKS = [
     title: "$90K+ Earned • 136 Jobs • 100% JSS",
     description:
       "Top-Rated AI & Data Engineering delivery with 2,875+ billed hours across finance, SaaS, and healthcare.",
-    positionClass: "bottom-10 right-6 lg:right-12",
+    positionClass: "bottom-8 right-6 lg:right-8",
     anchorRatio: { x: 0.82, y: 0.78 },
   },
   {
@@ -47,7 +47,7 @@ const DIRECTIONAL_HOOKS = [
     title: "ML Trading Bots & Backtesting Engines",
     description:
       "Automated signal generation and live market pipelines built on Polygon, Alpaca, Twelve Data & PyTorch.",
-    positionClass: "bottom-10 left-6 lg:left-12",
+    positionClass: "bottom-8 left-6 lg:left-8",
     anchorRatio: { x: 0.18, y: 0.78 },
   },
   {
@@ -57,7 +57,7 @@ const DIRECTIONAL_HOOKS = [
     title: "Physician-Scientist Meets AI Architect",
     description:
       "MB.Ch.B clinician & published Cureus researcher combining medical rigor with scalable FastAPI/LLM systems.",
-    positionClass: "top-24 left-6 lg:left-12",
+    positionClass: "top-8 left-6 lg:left-8",
     anchorRatio: { x: 0.18, y: 0.22 },
   },
 ];
@@ -261,8 +261,7 @@ export default function HomePage() {
 
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const message =
-      "Hi " + PROFILE.brandName + "!\n\n" + buildBriefText();
+    const message = "Hi " + PROFILE.brandName + "!\n\n" + buildBriefText();
     window.open(getWhatsAppUrl(message), "_blank", "noopener,noreferrer");
   };
 
@@ -431,7 +430,7 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* Interactive Directional Hero Stage */}
+      {/* Interactive Directional Hero Stage (Cards pinned inside this top section) */}
       <section className="relative mx-auto flex min-h-[86vh] max-w-7xl flex-col items-center justify-center px-6 py-16">
         <div className="pointer-events-none hidden xl:block">
           {DIRECTIONAL_HOOKS.map((box) => {
@@ -451,7 +450,7 @@ export default function HomePage() {
                       ? "0 20px 40px -15px rgba(79, 70, 229, 0.18)"
                       : "0 4px 20px -8px rgba(15, 23, 42, 0.06)",
                 }}
-                className={`fixed ${box.positionClass} z-30 w-72 rounded-2xl border p-5 backdrop-blur-xl transition-all duration-200 ease-out ${
+                className={`absolute ${box.positionClass} z-30 w-72 rounded-2xl border p-5 backdrop-blur-xl transition-all duration-200 ease-out ${
                   p > 0.45
                     ? "border-indigo-400/75 bg-white/95"
                     : "border-slate-200/90 bg-slate-100/75"
